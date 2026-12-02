@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>shineyu · Builder &amp; Web3 Researcher</title>
+  <meta name="description" content="shineyu — Web3 Researcher & Builder. Creator of Reson (reson.pro)." />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: rgba(17, 21, 30, 0.78);
+      --surface-hover: rgba(24, 30, 43, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(129, 140, 248, 0.38);
+      --ink: #f3f5f9;
+      --ink-2: #b4bdd0;
+      --muted: #7c879c;
+      --brand: #818cf8;
+      --brand-2: #38bdf8;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-image:
+        radial-gradient(640px 360px at 18% 8%, rgba(99, 102, 241, 0.16), transparent 70%),
+        radial-gradient(560px 320px at 85% 22%, rgba(56, 189, 248, 0.10), transparent 70%);
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px 64px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+    .hero {
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+    }
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.28);
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .handle {
+      margin-top: 3px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .bio {
+      margin: 18px 0 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: transform .15s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(56, 189, 248, 0.16));
+      border-color: var(--border-strong);
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 24px 26px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.28);
+    }
+    .arrow {
+      font-size: 16px;
+      color: var(--muted);
+      transition: transform .18s ease, color .18s ease;
+    }
+    .card:hover .arrow {
+      transform: translate(2px, -2px);
+      color: var(--brand);
+    }
+    .card-desc {
+      margin: 12px 0 16px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pillar {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .pillar-k {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .pillar-v {
+      margin-top: 4px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 24px 14px 44px; }
+      .hero, .card { padding: 20px; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span data-i18n="status">Building Reson &amp; tracking early Web3 signals</span>
+      </div>
+      <button type="button" class="lang-btn" id="langBtn">EN</button>
+    </div>
+
+    <section class="hero">
+      <div class="hero-head">
+        <div class="avatar">S</div>
+        <div>
+          <h1>shineyu</h1>
+          <div class="handle" data-i18n="subtitle">Web3 Researcher &amp; Builder · @shineyumz</div>
+        </div>
+      </div>
+
+      <p class="bio" data-i18n="bio">
+        专注于早期加密生态、聪明钱链上/社交共振信号与 AI 投研工具开发。正在打造 Reson，帮助玩家从海量信息噪音中第一时间捕捉真正起势的低粉早期项目。
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
+          <span>Reson</span>
+          <span>↗</span>
+        </a>
+        <a class="btn" href="https://x.com/shineyumz" target="_blank" rel="noopener noreferrer">
+          <span>X · @shineyumz</span>
+        </a>
+        <a class="btn" href="mailto:shineyu1999@gmail.com">
+          <span>shineyu1999@gmail.com</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label" data-i18n="projectLabel">What I'm Building</div>
+      <a class="card" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="card-title">Reson</span>
+            <span class="tag">reson.pro</span>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+        <p class="card-desc" data-i18n="resonDesc">
+          面向早期 Web3 探索者的聪明钱共振终端。自动交叉追踪一线机构、联创与老猎手的真实关注与讨论动态，过滤买粉盘与改名老号，把值得关注的早期机会和关键时间节点整理成清晰档案。
+        </p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-k" data-i18n="p1k">信号共振</div>
+            <div class="pillar-v" data-i18n="p1v">实时捕获聪明账号共同关注与圈内热议</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-k" data-i18n="p2k">噪音过滤</div>
+            <div class="pillar-v" data-i18n="p2v">自动拦截刷粉盘、改名号与可疑钓鱼入口</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-k" data-i18n="p3k">行动闭环</div>
+            <div class="pillar-v" data-i18n="p3v">跟进清单、节点日历与秒级多端提醒</div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      © 2026 shineyu · <span data-i18n="footer">Built on GitHub Pages</span>
+    </footer>
+  </main>
+
+  <script>
+    const copy = {
+      zh: {
+        status: "正在构建 Reson · 追踪早期 Web3 共振信号",
+        subtitle: "Web3 早期生态研究员 & Builder · @shineyumz",
+        bio: "专注于早期加密生态、聪明钱社交共振信号与 AI 投研工具开发。正在打造 Reson，帮助玩家从海量信息噪音中第一时间捕捉真正起势的低粉早期项目。",
+        projectLabel: "正在做的产品",
+        resonDesc: "面向早期 Web3 探索者的聪明钱共振终端。自动交叉追踪一线机构、联创与老猎手的真实关注与讨论动态，过滤买粉盘与改名老号，把值得关注的早期机会和关键时间节点整理成清晰档案。",
+        p1k: "信号共振",
+        p1v: "实时捕获聪明账号共同关注与圈内热议",
+        p2k: "噪音过滤",
+        p2v: "自动拦截刷粉盘、改名号与可疑钓鱼入口",
+        p3k: "行动闭环",
+        p3v: "跟进清单、节点日历与秒级多端提醒",
+        footer: "托管于 GitHub Pages",
+        btn: "EN"
+      },
+      en: {
+        status: "Building Reson · Tracking early Web3 signals",
+        subtitle: "Web3 Researcher & Builder · @shineyumz",
+        bio: "Focused on early-stage crypto ecosystems, smart-money social resonance, and AI research tooling. Building Reson to help explorers catch high-conviction early projects before they hit the mainstream.",
+        projectLabel: "Featured Project",
+        resonDesc: "An early-stage Web3 discovery & smart-money resonance terminal. Cross-checks real follows and discussions from top builders and vetted scouts, filters out recycled handles and noise, and organizes actionable timelines.",
+        p1k: "Live Resonance",
+        p1v: "Spots smart-money follows & discussions in real time",
+        p2k: "Noise Filtering",
+        p2v: "Blocks botted hype, recycled handles & risky links",
+        p3k: "Action Loop",
+        p3v: "Watchlist, catalyst calendar & instant alerts",
+        footer: "Hosted on GitHub Pages",
+        btn: "中文"
+      }
+    };
+
+    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    const btn = document.getElementById("langBtn");
+
+    function applyLang() {
+      const dict = copy[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      btn.textContent = dict.btn;
+    }
+
+    btn.addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+    applyLang();
+  </script>
+</body>
+</html>

@@ -1,385 +1,819 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>shineyu · Builder &amp; Web3 Researcher</title>
-  <meta name="description" content="shineyu — Web3 Researcher & Builder. Creator of Reson (reson.pro)." />
+  <title>shineyu — Web3 Builder &amp; Founder of Reson</title>
+  <meta name="description" content="shineyu (@shineyumz) — Web3 Builder, User Growth & AI Research Systems. Founder of Reson (reson.pro)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310101B'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2334D399'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #090b10;
-      --surface: rgba(17, 21, 30, 0.78);
-      --surface-hover: rgba(24, 30, 43, 0.92);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(129, 140, 248, 0.38);
-      --ink: #f3f5f9;
-      --ink-2: #b4bdd0;
-      --muted: #7c879c;
-      --brand: #818cf8;
-      --brand-2: #38bdf8;
-      --green: #34d399;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-sub: #f4f4f5;
+      --border: rgba(9, 9, 11, 0.08);
+      --border-hover: rgba(9, 9, 11, 0.18);
+      --ink: #09090b;
+      --ink-2: #3f3f46;
+      --muted: #71717a;
+      --accent: #6d28d9;
+      --accent-soft: rgba(109, 40, 217, 0.08);
+      --green: #10b981;
+      --dock-bg: rgba(255, 255, 255, 0.82);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+      --shadow-dock: 0 12px 32px -6px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(9, 9, 11, 0.08);
     }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-sub: #18181b;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --ink: #fafafa;
+      --ink-2: #d4d4d8;
+      --muted: #a1a1aa;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.12);
+      --green: #34d399;
+      --dock-bg: rgba(20, 20, 24, 0.82);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+      --shadow-dock: 0 14px 36px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
     * { box-sizing: border-box; }
-    html, body {
+    html { scroll-behavior: smooth; }
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
     }
-    body {
-      background-image:
-        radial-gradient(640px 360px at 18% 8%, rgba(99, 102, 241, 0.16), transparent 70%),
-        radial-gradient(560px 320px at 85% 22%, rgba(56, 189, 248, 0.10), transparent 70%);
-      display: flex;
-      justify-content: center;
-      padding: 48px 20px 64px;
+
+    /* Subtle dot-grid ambient backdrop */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 40%, transparent 100%);
+      z-index: 0;
     }
-    .wrap {
-      width: 100%;
+
+    .container {
+      position: relative;
+      z-index: 1;
       max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 22px 128px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 44px;
     }
-    .topbar {
+
+    @keyframes blurFade {
+      from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+      to { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: blurFade .55s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .d1 { animation-delay: .04s; }
+    .d2 { animation-delay: .12s; }
+    .d3 { animation-delay: .20s; }
+    .d4 { animation-delay: .28s; }
+    .d5 { animation-delay: .36s; }
+
+    /* Hero */
+    .hero {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 24px;
     }
-    .status-pill {
+    .hero-text { flex: 1; min-width: 0; }
+    .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 7px;
+      padding: 4px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border);
       background: var(--surface);
+      border: 1px solid var(--border);
       font-size: 12px;
+      font-weight: 500;
       color: var(--ink-2);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      text-decoration: none;
+      transition: border-color .18s ease, transform .18s ease;
     }
-    .dot {
+    .live-badge:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .pulse-dot {
       width: 7px;
       height: 7px;
-      border-radius: 999px;
+      border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
-    }
-    .lang-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-2);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color .18s ease, color .18s ease, background .18s ease;
-    }
-    .lang-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--ink);
-      background: var(--surface-hover);
-    }
-    .hero {
-      padding: 28px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-    }
-    .hero-head {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .avatar {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #6366f1, #38bdf8);
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.28);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
     }
     h1 {
       margin: 0;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-size: 38px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.035em;
     }
-    .handle {
-      margin-top: 3px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .bio {
-      margin: 18px 0 0;
-      font-size: 15px;
-      line-height: 1.7;
+    .hero-sub {
+      margin: 12px 0 0;
+      font-size: 15.5px;
+      line-height: 1.65;
       color: var(--ink-2);
     }
-    .actions {
-      margin-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      margin-top: 10px;
     }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 11px;
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border), var(--shadow-md);
+      display: block;
+    }
+
+    /* Bento Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: transform .15s ease, border-color .18s ease, background .18s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color .18s ease, transform .18s ease;
     }
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+    .stat-card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(56, 189, 248, 0.16));
-      border-color: var(--border-strong);
-    }
-    .section-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .stat-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.45;
       color: var(--muted);
-      margin-bottom: 10px;
-      padding-left: 2px;
     }
-    .card {
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .sec-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Featured Project: Reson */
+    .project-card {
       display: block;
       text-decoration: none;
       color: inherit;
-      padding: 24px 26px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
+      border-radius: 20px;
       background: var(--surface);
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
-    .card:hover {
+    .project-card:hover {
+      border-color: var(--border-hover);
       transform: translateY(-2px);
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+      box-shadow: var(--shadow-md);
     }
-    .card-top {
+    .project-banner {
+      padding: 20px 22px;
+      background: linear-gradient(135deg, #10101b 0%, #19172e 55%, #0f1b24 100%);
+      color: #f8fafc;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-banner::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 116, 255, 0.32), transparent 70%);
+      pointer-events: none;
+    }
+    .banner-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      position: relative;
+      z-index: 1;
     }
-    .card-title-row {
+    .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .card-title {
-      font-size: 19px;
+    .reson-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(139, 116, 255, 0.25);
+    }
+    .brand-name {
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
-    .tag {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(129, 140, 248, 0.14);
+    .brand-domain {
+      font-size: 12px;
       color: #a5b4fc;
-      border: 1px solid rgba(129, 140, 248, 0.28);
+      margin-top: 1px;
     }
-    .arrow {
-      font-size: 16px;
-      color: var(--muted);
-      transition: transform .18s ease, color .18s ease;
+    .visit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      transition: background .18s ease;
     }
-    .card:hover .arrow {
-      transform: translate(2px, -2px);
-      color: var(--brand);
+    .project-card:hover .visit-pill { background: rgba(139, 116, 255, 0.32); }
+    .mini-signals {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      position: relative;
+      z-index: 1;
     }
-    .card-desc {
-      margin: 12px 0 16px;
-      font-size: 14.5px;
+    .sig-chip {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sig-k { font-size: 11.5px; font-weight: 600; color: #e2e8f0; }
+    .sig-v { font-size: 11px; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .project-body {
+      padding: 18px 22px 20px;
+    }
+    .project-desc {
+      margin: 0;
+      font-size: 14px;
       line-height: 1.7;
       color: var(--ink-2);
     }
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    /* Experience List (Magic UI style) */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .pillar {
-      padding: 11px 12px;
-      border-radius: 11px;
+    .exp-item {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
+      box-shadow: var(--shadow-sm);
+      transition: border-color .18s ease;
     }
-    .pillar-k {
-      font-size: 12px;
-      font-weight: 600;
+    .exp-item:hover { border-color: var(--border-hover); }
+    .exp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .exp-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .exp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--ink);
     }
-    .pillar-v {
-      margin-top: 4px;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
+    .exp-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
     }
-    footer {
+    .exp-role {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .exp-date {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .exp-desc {
+      margin: 10px 0 0 48px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    /* Contact Card */
+    .contact-box {
+      padding: 24px 22px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 6px;
+      box-shadow: var(--shadow-sm);
     }
+    .contact-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .contact-sub {
+      margin: 8px auto 18px;
+      max-width: 460px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .c-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .15s ease, border-color .18s ease, background .18s ease;
+    }
+    .c-btn:hover { transform: translateY(-1px); border-color: var(--border-hover); }
+    .c-btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: transparent;
+    }
+
+    /* Floating macOS Dock (Magic UI signature) */
+    .dock-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 50;
+    }
+    .dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-dock);
+    }
+    .dock-item {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .18s cubic-bezier(.22, 1, .36, 1), background .18s ease, color .18s ease;
+    }
+    .dock-item:hover {
+      transform: translateY(-3px) scale(1.12);
+      background: var(--surface-sub);
+      color: var(--ink);
+    }
+    .dock-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
     @media (max-width: 600px) {
-      body { padding: 24px 14px 44px; }
-      .hero, .card { padding: 20px; }
-      .pillars { grid-template-columns: 1fr; }
+      .container { padding: 36px 16px 110px; gap: 32px; }
+      .hero { flex-direction: column-reverse; gap: 16px; }
+      .avatar { width: 76px; height: 76px; }
+      h1 { font-size: 30px; }
+      .stats-grid, .mini-signals { grid-template-columns: 1fr; }
+      .exp-top { flex-direction: column; gap: 4px; }
+      .exp-desc { margin-left: 0; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="topbar">
-      <div class="status-pill">
-        <span class="dot"></span>
-        <span data-i18n="status">Building Reson &amp; tracking early Web3 signals</span>
+  <div class="bg-grid"></div>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero reveal d1">
+      <div class="hero-text">
+        <a class="live-badge" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
+          <span class="pulse-dot"></span>
+          <span data-i18n="liveBadge">正在构建 Reson · reson.pro</span>
+        </a>
+        <h1><span data-i18n="greeting">Hi, I'm</span> shineyu</h1>
+        <p class="hero-sub" data-i18n="bio">
+          Web3 独立 Builder &amp; 增长产品人。深耕早期加密项目信号捕获、C端用户增长与 AI 自动化投研，现正打造 Reson —— 帮探索者从信息噪音中提前锁定真正起势的早期项目。
+        </p>
       </div>
-      <button type="button" class="lang-btn" id="langBtn">EN</button>
-    </div>
-
-    <section class="hero">
-      <div class="hero-head">
-        <div class="avatar">S</div>
-        <div>
-          <h1>shineyu</h1>
-          <div class="handle" data-i18n="subtitle">Web3 Researcher &amp; Builder · @shineyumz</div>
-        </div>
-      </div>
-
-      <p class="bio" data-i18n="bio">
-        专注于早期加密生态、聪明钱链上/社交共振信号与 AI 投研工具开发。正在打造 Reson，帮助玩家从海量信息噪音中第一时间捕捉真正起势的低粉早期项目。
-      </p>
-
-      <div class="actions">
-        <a class="btn btn-primary" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
-          <span>Reson</span>
-          <span>↗</span>
-        </a>
-        <a class="btn" href="https://x.com/shineyumz" target="_blank" rel="noopener noreferrer">
-          <span>X · @shineyumz</span>
-        </a>
-        <a class="btn" href="mailto:shineyu1999@gmail.com">
-          <span>shineyu1999@gmail.com</span>
-        </a>
+      <div class="avatar-wrap">
+        <img class="avatar" src="data:image/jpeg;base64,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" alt="shineyu" />
       </div>
     </section>
 
-    <section>
-      <div class="section-label" data-i18n="projectLabel">What I'm Building</div>
-      <a class="card" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
-        <div class="card-top">
-          <div class="card-title-row">
-            <span class="card-title">Reson</span>
-            <span class="tag">reson.pro</span>
+    <!-- Bento Highlights -->
+    <section class="stats-grid reveal d2">
+      <div class="stat-card">
+        <div class="stat-num">2+ <span style="font-size:14px;font-weight:600" data-i18n="unitYears">年</span></div>
+        <div class="stat-label" data-i18n="stat1">Web3 监控与付费投研社群独立运营（100+ 付费会员）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">60W+</div>
+        <div class="stat-label" data-i18n="stat2">数字资产平台从 0 到 1 冷启动增长（GMV 380W+）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">200+</div>
+        <div class="stat-label" data-i18n="stat3">早期项目研报输出与 AI 自动化筛选工作流</div>
+      </div>
+    </section>
+
+    <!-- Featured Product: Reson -->
+    <section class="reveal d3" id="work">
+      <div class="sec-head">
+        <h2 data-i18n="buildingTitle">正在构建</h2>
+        <span class="sec-hint">Featured Product</span>
+      </div>
+      <a class="project-card" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
+        <div class="project-banner">
+          <div class="banner-top">
+            <div class="brand-lockup">
+              <svg class="reson-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+                <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8" fill="#10101B" stroke="#8B74FF" stroke-opacity="0.45" stroke-width="1.25"/>
+                <g stroke="#8B74FF" stroke-width="2.3" stroke-linecap="round">
+                  <path d="M5.5 16A10.5 10.5 0 0 1 16 5.5"/>
+                  <path d="M9.8 16A6.2 6.2 0 0 1 16 9.8" stroke-opacity="0.78"/>
+                  <path d="M26.5 16A10.5 10.5 0 0 1 16 26.5"/>
+                  <path d="M22.2 16A6.2 6.2 0 0 1 16 22.2" stroke-opacity="0.78"/>
+                </g>
+                <circle cx="16" cy="16" r="2.9" fill="#34D399"/>
+              </svg>
+              <div>
+                <div class="brand-name">Reson</div>
+                <div class="brand-domain">reson.pro</div>
+              </div>
+            </div>
+            <span class="visit-pill" data-i18n="visitReson">访问官网 ↗</span>
           </div>
-          <span class="arrow">↗</span>
+          <div class="mini-signals">
+            <div class="sig-chip">
+              <div class="sig-k" data-i18n="sig1k">信号共振</div>
+              <div class="sig-v" data-i18n="sig1v">聪明账号共同关注与圈内热议实时追踪</div>
+            </div>
+            <div class="sig-chip">
+              <div class="sig-k" data-i18n="sig2k">AI 排雷降噪</div>
+              <div class="sig-v" data-i18n="sig2v">自动拦截刷粉盘、改名老号与钓鱼链接</div>
+            </div>
+            <div class="sig-chip">
+              <div class="sig-k" data-i18n="sig3k">行动闭环</div>
+              <div class="sig-v" data-i18n="sig3v">跟进清单、节点日历与多端秒级推送</div>
+            </div>
+          </div>
         </div>
-        <p class="card-desc" data-i18n="resonDesc">
-          面向早期 Web3 探索者的聪明钱共振终端。自动交叉追踪一线机构、联创与老猎手的真实关注与讨论动态，过滤买粉盘与改名老号，把值得关注的早期机会和关键时间节点整理成清晰档案。
-        </p>
-        <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-k" data-i18n="p1k">信号共振</div>
-            <div class="pillar-v" data-i18n="p1v">实时捕获聪明账号共同关注与圈内热议</div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-k" data-i18n="p2k">噪音过滤</div>
-            <div class="pillar-v" data-i18n="p2v">自动拦截刷粉盘、改名号与可疑钓鱼入口</div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-k" data-i18n="p3k">行动闭环</div>
-            <div class="pillar-v" data-i18n="p3v">跟进清单、节点日历与秒级多端提醒</div>
+        <div class="project-body">
+          <p class="project-desc" data-i18n="resonDesc">
+            Reson 是我把过去 2 年多实战验证的 Web3 早期项目监控与投研方法论产品化的结晶。系统自动交叉验证一线机构、联创与老猎手的真实关注与讨论动态，把杂乱的社交信息流沉淀为可执行的早期项目档案与时间节点。
+          </p>
+          <div class="tags">
+            <span class="tag">Web3 Signal Radar</span>
+            <span class="tag">Smart-Money Resonance</span>
+            <span class="tag">AI Research Agent</span>
+            <span class="tag">Pre-TGE Discovery</span>
           </div>
         </div>
       </a>
     </section>
 
-    <footer>
-      © 2026 shineyu · <span data-i18n="footer">Built on GitHub Pages</span>
-    </footer>
+    <!-- Experience Timeline -->
+    <section class="reveal d4" id="experience">
+      <div class="sec-head">
+        <h2 data-i18n="expTitle">过往经历</h2>
+        <span class="sec-hint">Track Record</span>
+      </div>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-left">
+              <div class="exp-icon" style="padding:0;overflow:hidden;border:none;">
+                <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="32" height="32" rx="9" fill="#10101B"/>
+                  <g stroke="#8B74FF" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M5.5 16A10.5 10.5 0 0 1 16 5.5"/>
+                    <path d="M26.5 16A10.5 10.5 0 0 1 16 26.5"/>
+                  </g>
+                  <circle cx="16" cy="16" r="2.8" fill="#34D399"/>
+                </svg>
+              </div>
+              <div>
+                <div class="exp-title">Reson (reson.pro)</div>
+                <div class="exp-role" data-i18n="e1Role">Founder &amp; Builder</div>
+              </div>
+            </div>
+            <div class="exp-date" data-i18n="e1Date">2026 – 至今</div>
+          </div>
+          <p class="exp-desc" data-i18n="e1Desc">
+            独立设计与推进早期 Web3 聪明钱共振终端，覆盖全链新生态追踪、AI 自动化初筛研判与实时多端推送，将个人投研工具升级为面向加密探索者的 SaaS 产品。
+          </p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-left">
+              <div class="exp-icon">W3</div>
+              <div>
+                <div class="exp-title" data-i18n="e2Title">Web3 项目监控系统 &amp; 付费投研社群</div>
+                <div class="exp-role" data-i18n="e2Role">创始人 · 独立创业</div>
+              </div>
+            </div>
+            <div class="exp-date">2023.10 – 2026.01</div>
+          </div>
+          <p class="exp-desc" data-i18n="e2Desc">
+            从 0 到 1 自建 Twitter 项目监控系统并结合 AI 重构评分与研报流程；零广告投放纯靠内容口碑积累 100+ 付费订阅会员（月订阅收入约 $4,000），累计输出 200+ 篇深度项目分析，稳定运营超 2 年。
+          </p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-left">
+              <div class="exp-icon">C2C</div>
+              <div>
+                <div class="exp-title" data-i18n="e3Title">数字资产 C2C 交易平台</div>
+                <div class="exp-role" data-i18n="e3Role">用户增长负责人</div>
+              </div>
+            </div>
+            <div class="exp-date">2022.02 – 2023.02</div>
+          </div>
+          <p class="exp-desc" data-i18n="e3Desc">
+            主导盲盒/空投/卡牌方向交易平台从 0 到 1 冷启动与精细化用户分层运营，独立策划多场高转化裂变活动；平台累计用户 60W+、付费用户 15W+、总 GMV 380W+。
+          </p>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <div class="exp-left">
+              <div class="exp-icon">G</div>
+              <div>
+                <div class="exp-title" data-i18n="e4Title">本地生活 CPS 增长项目</div>
+                <div class="exp-role" data-i18n="e4Role">用户增长负责人 · 独立创业</div>
+              </div>
+            </div>
+            <div class="exp-date">2021.01 – 2022.02</div>
+          </div>
+          <p class="exp-desc" data-i18n="e4Desc">
+            系统化测试 14+ 线上线下获客渠道与标签分层召回机制，总获客 6W+，综合获客成本低于行业均值约 10%，项目整体盈利率达 50%。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-box reveal d5" id="contact">
+      <h3 class="contact-title" data-i18n="contactTitle">随时交流</h3>
+      <p class="contact-sub" data-i18n="contactSub">
+        如果你对早期 Web3 项目、聪明钱信号、AI 投研工具或 Reson 合作感兴趣，欢迎直接在 X 上私信或发邮件联系我。
+      </p>
+      <div class="contact-links">
+        <a class="c-btn c-btn-primary" href="https://x.com/shineyumz" target="_blank" rel="noopener noreferrer">
+          <span>X · @shineyumz</span>
+          <span>↗</span>
+        </a>
+        <a class="c-btn" href="mailto:shineyu1999@gmail.com">
+          <span>shineyu1999@gmail.com</span>
+        </a>
+        <a class="c-btn" href="https://reson.pro" target="_blank" rel="noopener noreferrer">
+          <span>reson.pro</span>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <!-- Floating macOS Dock -->
+  <nav class="dock-wrap" aria-label="Quick navigation">
+    <div class="dock">
+      <a class="dock-item" href="#top" title="Top">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </a>
+      <a class="dock-item" href="https://reson.pro" target="_blank" rel="noopener noreferrer" title="Reson (reson.pro)">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="8" fill="#10101B"/><path d="M6 16A10 10 0 0 1 16 6M26 16A10 10 0 0 1 16 26" stroke="#8B74FF" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="3" fill="#34D399"/></svg>
+      </a>
+      <a class="dock-item" href="https://x.com/shineyumz" target="_blank" rel="noopener noreferrer" title="X (@shineyumz)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="dock-item" href="mailto:shineyu1999@gmail.com" title="shineyu1999@gmail.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </a>
+      <span class="dock-sep"></span>
+      <button type="button" class="dock-item" id="langBtn" title="Switch Language">EN</button>
+      <button type="button" class="dock-item" id="themeBtn" title="Toggle Theme">
+        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg id="iconSun" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </nav>
 
   <script>
     const copy = {
       zh: {
-        status: "正在构建 Reson · 追踪早期 Web3 共振信号",
-        subtitle: "Web3 早期生态研究员 & Builder · @shineyumz",
-        bio: "专注于早期加密生态、聪明钱社交共振信号与 AI 投研工具开发。正在打造 Reson，帮助玩家从海量信息噪音中第一时间捕捉真正起势的低粉早期项目。",
-        projectLabel: "正在做的产品",
-        resonDesc: "面向早期 Web3 探索者的聪明钱共振终端。自动交叉追踪一线机构、联创与老猎手的真实关注与讨论动态，过滤买粉盘与改名老号，把值得关注的早期机会和关键时间节点整理成清晰档案。",
-        p1k: "信号共振",
-        p1v: "实时捕获聪明账号共同关注与圈内热议",
-        p2k: "噪音过滤",
-        p2v: "自动拦截刷粉盘、改名号与可疑钓鱼入口",
-        p3k: "行动闭环",
-        p3v: "跟进清单、节点日历与秒级多端提醒",
-        footer: "托管于 GitHub Pages",
-        btn: "EN"
+        liveBadge: "正在构建 Reson · reson.pro",
+        greeting: "你好，我是",
+        bio: "Web3 独立 Builder & 增长产品人。深耕早期加密项目信号捕获、C端用户增长与 AI 自动化投研，现正打造 Reson —— 帮探索者从信息噪音中提前锁定真正起势的早期项目。",
+        unitYears: "年",
+        stat1: "Web3 监控与付费投研社群独立运营（100+ 付费会员）",
+        stat2: "数字资产平台从 0 到 1 冷启动增长（GMV 380W+）",
+        stat3: "早期项目研报输出与 AI 自动化筛选工作流",
+        buildingTitle: "正在构建",
+        visitReson: "访问官网 ↗",
+        sig1k: "信号共振",
+        sig1v: "聪明账号共同关注与圈内热议实时追踪",
+        sig2k: "AI 排雷降噪",
+        sig2v: "自动拦截刷粉盘、改名老号与钓鱼链接",
+        sig3k: "行动闭环",
+        sig3v: "跟进清单、节点日历与多端秒级推送",
+        resonDesc: "Reson 是我把过去 2 年多实战验证的 Web3 早期项目监控与投研方法论产品化的结晶。系统自动交叉验证一线机构、联创与老猎手的真实关注与讨论动态，把杂乱的社交信息流沉淀为可执行的早期项目档案与时间节点。",
+        expTitle: "过往经历",
+        e1Role: "Founder & Builder",
+        e1Date: "2026 – 至今",
+        e1Desc: "独立设计与推进早期 Web3 聪明钱共振终端，覆盖全链新生态追踪、AI 自动化初筛研判与实时多端推送，将个人投研工具升级为面向加密探索者的 SaaS 产品。",
+        e2Title: "Web3 项目监控系统 & 付费投研社群",
+        e2Role: "创始人 · 独立创业",
+        e2Desc: "从 0 到 1 自建 Twitter 项目监控系统并结合 AI 重构评分与研报流程；零广告投放纯靠内容口碑积累 100+ 付费订阅会员（月订阅收入约 $4,000），累计输出 200+ 篇深度项目分析，稳定运营超 2 年。",
+        e3Title: "数字资产 C2C 交易平台",
+        e3Role: "用户增长负责人",
+        e3Desc: "主导盲盒/空投/卡牌方向交易平台从 0 到 1 冷启动与精细化用户分层运营，独立策划多场高转化裂变活动；平台累计用户 60W+、付费用户 15W+、总 GMV 380W+。",
+        e4Title: "本地生活 CPS 增长项目",
+        e4Role: "用户增长负责人 · 独立创业",
+        e4Desc: "系统化测试 14+ 线上线下获客渠道与标签分层召回机制，总获客 6W+，综合获客成本低于行业均值约 10%，项目整体盈利率达 50%。",
+        contactTitle: "随时交流",
+        contactSub: "如果你对早期 Web3 项目、聪明钱信号、AI 投研工具或 Reson 合作感兴趣，欢迎直接在 X 上私信或发邮件联系我。",
+        langBtn: "EN"
       },
       en: {
-        status: "Building Reson · Tracking early Web3 signals",
-        subtitle: "Web3 Researcher & Builder · @shineyumz",
-        bio: "Focused on early-stage crypto ecosystems, smart-money social resonance, and AI research tooling. Building Reson to help explorers catch high-conviction early projects before they hit the mainstream.",
-        projectLabel: "Featured Project",
-        resonDesc: "An early-stage Web3 discovery & smart-money resonance terminal. Cross-checks real follows and discussions from top builders and vetted scouts, filters out recycled handles and noise, and organizes actionable timelines.",
-        p1k: "Live Resonance",
-        p1v: "Spots smart-money follows & discussions in real time",
-        p2k: "Noise Filtering",
-        p2v: "Blocks botted hype, recycled handles & risky links",
-        p3k: "Action Loop",
-        p3v: "Watchlist, catalyst calendar & instant alerts",
-        footer: "Hosted on GitHub Pages",
-        btn: "中文"
+        liveBadge: "Building Reson · reson.pro",
+        greeting: "Hi, I'm",
+        bio: "Independent Web3 Builder & Growth Operator. Focused on early-stage crypto signal discovery, consumer growth, and AI research automation. Currently building Reson to catch high-conviction early projects before the crowd.",
+        unitYears: "yrs",
+        stat1: "Operating a Web3 signal radar & paid research community (100+ subscribers)",
+        stat2: "Scaled a digital asset C2C platform 0 → 1 (3.8M+ GMV)",
+        stat3: "Deep project research notes & AI-automated screening workflows",
+        buildingTitle: "Currently Building",
+        visitReson: "Visit reson.pro ↗",
+        sig1k: "Live Resonance",
+        sig1v: "Tracks smart-money follows & discussions in real time",
+        sig2k: "AI Noise Filter",
+        sig2v: "Blocks botted hype, recycled handles & phishing links",
+        sig3k: "Action Loop",
+        sig3v: "Watchlist, catalyst calendar & instant alerts",
+        resonDesc: "Reson productizes 2+ years of real-world Web3 signal hunting and AI research workflows. It cross-checks authentic follows and discussions from top builders and vetted scouts, turning noisy feeds into clean, actionable project dossiers.",
+        expTitle: "Experience",
+        e1Role: "Founder & Builder",
+        e1Date: "2026 – Present",
+        e1Desc: "Designing and building Reson, an early-stage Web3 smart-money resonance terminal with multi-chain ecosystem tracking, AI-assisted due diligence, and real-time multi-channel alerts.",
+        e2Title: "Web3 Twitter Monitor & Paid Research Community",
+        e2Role: "Founder · Independent",
+        e2Desc: "Built an automated Twitter monitoring system and AI research workflow from scratch; grew organically to 100+ paying subscribers (~$4K MRR) with 200+ deep-dive reports over 2+ years.",
+        e3Title: "Digital Asset C2C Marketplace",
+        e3Role: "Head of User Growth",
+        e3Desc: "Led 0 → 1 launch, user segmentation, and viral airdrop/mystery-box campaigns; scaled to 600K+ total users, 150K+ paying users, and 3.8M+ GMV.",
+        e4Title: "Local Commerce CPS Growth Venture",
+        e4Role: "Growth Lead · Independent",
+        e4Desc: "Tested 14+ online and offline acquisition channels with lifecycle retention campaigns; acquired 60K+ users at 10% below market CAC with 50% net margin.",
+        contactTitle: "Get in Touch",
+        contactSub: "Interested in early Web3 signals, AI research tools, or collaborating on Reson? Reach out anytime on X or via email.",
+        langBtn: "中"
       }
     };
 
     let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
-    const btn = document.getElementById("langBtn");
-
+    const langBtn = document.getElementById("langBtn");
     function applyLang() {
-      const dict = copy[lang];
+      const d = copy[lang];
       document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
       });
-      btn.textContent = dict.btn;
+      langBtn.textContent = d.langBtn;
     }
-
-    btn.addEventListener("click", () => {
+    langBtn.addEventListener("click", () => {
       lang = lang === "zh" ? "en" : "zh";
       applyLang();
     });
     applyLang();
+
+    const themeBtn = document.getElementById("themeBtn");
+    const iconMoon = document.getElementById("iconMoon");
+    const iconSun = document.getElementById("iconSun");
+    let theme = localStorage.getItem("shineyu_theme") || "light";
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      iconMoon.style.display = theme === "light" ? "block" : "none";
+      iconSun.style.display = theme === "dark" ? "block" : "none";
+    }
+    themeBtn.addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      localStorage.setItem("shineyu_theme", theme);
+      applyTheme();
+    });
+    applyTheme();
   </script>
 </body>
 </html>
